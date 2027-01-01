@@ -1,0 +1,26 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+build/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 依赖 / 产物
+server/node_modules/
+*.apk
+*.aab
+*.zip
+*.log
+verification/_*
+
+# 本机 SDK 路径（CI 由 android-actions/setup-android 提供）
+local.properties
+
+# 签名材料（绝不入库）
+*.keystore
+*.jks
+keystore.properties
+signing/

@@ -1,0 +1,17 @@
+{
+  "name": "dynamic-island-sync-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js + ws 双端同步服务端：广播灵动岛展开/折叠状态，托管 Web/PWA 端，支持心跳与断线重连",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-sync.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
