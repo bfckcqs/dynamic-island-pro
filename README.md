@@ -1,6 +1,15 @@
 # 灵动岛 Live · Android 原生悬浮窗 × Web/PWA × Node.js 实时同步
 
+[![Build Debug APK](https://github.com/bfckcqs/dynamic-island-pro/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bfckcqs/dynamic-island-pro/actions/workflows/build.yml)
+[![last commit](https://img.shields.io/github/last-commit/bfckcqs/dynamic-island-pro/main)](https://github.com/bfckcqs/dynamic-island-pro/commits/main)
+[![minSdk 26 · targetSdk 35](https://img.shields.io/badge/minSdk-26%20%C2%B7%20targetSdk-35-3DDC84?logo=android&logoColor=white)](https://github.com/bfckcqs/dynamic-island-pro/blob/main/app/build.gradle.kts)
+[![Kotlin 2.0.21](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](https://github.com/bfckcqs/dynamic-island-pro/blob/main/build.gradle.kts)
+[![Node.js + ws](https://img.shields.io/badge/Node.js%20%2B%20ws-8080-339933?logo=nodedotjs&logoColor=white)](https://github.com/bfckcqs/dynamic-island-pro/blob/main/server/server.js)
+[![Repo](https://img.shields.io/badge/github-bfckcqs%2Fdynamic--island--pro-181717?logo=github)](https://github.com/bfckcqs/dynamic-island-pro)
+
 > 从零设计的一套**三端联动**灵动岛：Android 原生（Kotlin + MVVM + WindowManager 自绘 View）负责全局悬浮窗，Web/PWA 负责手机浏览器全屏体验，Node.js + `ws` 负责广播与收敛。任一端点击，另一端立即执行果冻弹性形变。
+>
+> 仓库：<https://github.com/bfckcqs/dynamic-island-pro> · Actions：<https://github.com/bfckcqs/dynamic-island-pro/actions/workflows/build.yml>
 
 ---
 
@@ -233,13 +242,18 @@ Android 模拟器访问宿主机使用 `10.0.2.2`：在设置页填 `10.0.2.2:80
 
 ## 六、GitHub Actions 自动打包（5 步）
 
-1. 在 GitHub 新建空仓库（Public / Private 均可）；
-2. 把 `dynamic-island-pro/` 目录**里面的全部内容**推到仓库根目录（`git init && git add . && git commit -m "feat: dynamic island live" && git branch -M main && git remote add origin <你的仓库地址> && git push -u origin main`；注意 `.github/`、`gradlew`、`gradle/wrapper/` 必须在仓库根）；
-3. 打开仓库 **Actions** 页，`Build Debug APK` 工作流会自动运行（也可点 `Run workflow` 手动触发）；它并行跑两个 job：`android`（`./gradlew assembleDebug`）与 `server-test`（`npm test` 协议自测）；
-4. 等 `android` 变绿后点进该次运行，页面底部 **Artifacts** 下载 `dynamic-island-debug-apk.zip`（内含 `app-debug.apk`；另有 `dynamic-island-web-server.zip` 含 Web 端与服务端）；
-5. 解压得到 `app-debug.apk` → 传到手机安装（允许「安装未知来源应用」）→ 按上文第 3 步授权并启动。
+> 本仓库已接入：<https://github.com/bfckcqs/dynamic-island-pro/actions/workflows/build.yml>（推送任意分支 / 手动 `Run workflow` 均触发）。
 
-> 首次云端编译所需的全部 Gradle 文件（`settings.gradle.kts`、`build.gradle.kts`、`gradle.properties`、`gradlew`、`gradlew.bat`、`gradle/wrapper/*`、`app/build.gradle.kts`）都在仓库根，无需本地 `local.properties`（CI 由 `android-actions/setup-android` 提供 SDK，`JAVA_HOME` 由 `setup-java` 提供 JDK 17）。
+1. 把 `dynamic-island-pro/` 目录**里面的全部内容**推到仓库根目录（`git init -b main && git add . && git commit -m "feat: dynamic island live" && git remote add origin <你的仓库地址> && git push -u origin main`；注意 `.github/`、`gradlew`、`gradle/wrapper/` 必须在仓库根）；
+2. 打开仓库 **Actions** 页，`Build Debug APK` 工作流会自动运行（也可点 `Run workflow` 手动触发）；它并行跑两个 job：`android`（`./gradlew assembleDebug`）与 `server-test`（`npm test` 协议自测）；
+3. 等 `android` 变绿后点进该次运行，页面底部 **Artifacts** 下载 `dynamic-island-debug-apk.zip`（内含 `app-debug.apk`；另有 `dynamic-island-web-server.zip` 含 Web 端与服务端）；
+4. 解压得到 `app-debug.apk` → 传到手机安装（允许「安装未知来源应用」）；
+5. 按上文「快速开始」授权「显示在其他应用上层」并启动灵动岛。
+
+> **云端编译说明**：首次云端编译所需的全部 Gradle 文件（`settings.gradle.kts`、`build.gradle.kts`、`gradle.properties`、`gradlew`、`gradlew.bat`、`gradle/wrapper/*`、`app/build.gradle.kts`）都在仓库根，无需本地 `local.properties`。
+> `JAVA_HOME` 由 `actions/setup-java@v4` 提供 JDK 17；Android SDK 由 `ubuntu-latest` runner 预装的 `/usr/local/lib/android/sdk` 提供，工作流直接用其中 `cmdline-tools/*/bin/sdkmanager` 安装 `platforms;android-35` 与 `build-tools;35.0.0`。
+> **不要再用 `android-actions/setup-android@v3`**：它默认安装已下线的 `tools` 包，会以 `Warning: Failed to find package 'tools'` + `exit code 1` 直接失败（本项目实测踩过，已在 commit `6706f43` 修复）。
+> 根目录 `.gitattributes` 把 `gradlew` 锁成 LF（`* text=auto eol=lf`、`gradlew text eol=lf`、`*.bat text eol=crlf`），避免 Windows 上 `core.autocrlf=true` 把脚本改成 CRLF 后 Linux CI 报 `/bin/sh^M: bad interpreter`。
 
 ---
 
