@@ -14,6 +14,7 @@ server/node_modules/
 *.aab
 *.zip
 *.log
+emulator-log.txt
 verification/_*
 
 # 本机 SDK 路径（CI 由 android-actions/setup-android 提供）
